@@ -1,0 +1,50 @@
+version: '3.8'
+
+services:
+  web:
+    image: php:8.2-apache
+    container_name: seu-foodlink-web
+    ports:
+      - "8080:80"
+    volumes:
+      - ./:/var/www/html/
+    depends_on:
+      - db
+    environment:
+      - APACHE_DOCUMENT_ROOT=/var/www/html
+    command: >
+      bash -c "
+        docker-php-ext-install pdo pdo_mysql mysqli &&
+        a2enmod rewrite &&
+        apache2-foreground
+      "
+
+  db:
+    image: mysql:8.0
+    container_name: seu-foodlink-db
+    ports:
+      - "3307:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: seu_foodlink
+      MYSQL_USER: seu_user
+      MYSQL_PASSWORD: seu_pass
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./database/seu_foodlink.sql:/docker-entrypoint-initdb.d/01-schema.sql
+      - ./database/seed_data.sql:/docker-entrypoint-initdb.d/02-seed.sql
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    container_name: seu-foodlink-pma
+    ports:
+      - "8081:80"
+    environment:
+      PMA_HOST: db
+      PMA_PORT: 3306
+      MYSQL_ROOT_PASSWORD: root
+    depends_on:
+      - db
+
+volumes:
+  db_data:
