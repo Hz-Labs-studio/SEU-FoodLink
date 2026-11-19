@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 225" fill="none">
+    <rect width="400" height="225" fill="#F5F5F4"/>
+    <rect x="130" y="60" width="140" height="110" rx="8" fill="#E7E5E4" stroke="#D6D3D1" stroke-width="2"/>
+    <path d="M120 70L200 35L280 70H120Z" fill="#EA580C"/>
+    <rect x="150" y="85" width="24" height="24" rx="4" fill="#FFFFFF"/>
+    <rect x="190" y="85" width="24" height="24" rx="4" fill="#FFFFFF"/>
+    <rect x="230" y="85" width="24" height="24" rx="4" fill="#FFFFFF"/>
+    <rect x="180" y="125" width="40" height="45" rx="4" fill="#EA580C"/>
+    <text x="200" y="200" font-family="'Inter', sans-serif" font-size="14" font-weight="600" fill="#78716C" text-anchor="middle">Hotel Near SEU Campus</text>
+</svg>

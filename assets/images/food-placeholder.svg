@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none">
+    <rect width="400" height="300" fill="#FFF7ED"/>
+    <circle cx="200" cy="150" r="80" fill="#FED7AA"/>
+    <ellipse cx="200" cy="150" rx="60" ry="40" fill="#EA580C" opacity="0.85"/>
+    <path d="M170 140C170 135 180 130 200 130C220 130 230 135 230 140C230 155 170 155 170 140Z" fill="#FEF08A"/>
+    <circle cx="185" cy="142" r="4" fill="#15803D"/>
+    <circle cx="210" cy="138" r="5" fill="#DC2626"/>
+    <circle cx="200" cy="146" r="4" fill="#D97706"/>
+    <text x="200" y="260" font-family="'Inter', sans-serif" font-size="16" font-weight="600" fill="#78716C" text-anchor="middle">SEU FoodLink Dish</text>
+</svg>
