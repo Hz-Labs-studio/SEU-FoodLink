@@ -9,15 +9,24 @@ if (!defined('BASE_PATH')) {
     define('BASE_PATH', dirname(__DIR__));
 }
 
+// Ensure PHP session is always started before reading or writing $_SESSION
+if (session_status() === PHP_SESSION_NONE && !headers_sent()) {
+    session_start();
+}
+
 // Compute dynamic BASE_URL to support both XAMPP subfolders (e.g. /seu-foodlink/) and Docker root (/)
 if (!defined('BASE_URL')) {
     $docRoot = isset($_SERVER['DOCUMENT_ROOT']) ? str_replace('\\', '/', realpath($_SERVER['DOCUMENT_ROOT']) ?: $_SERVER['DOCUMENT_ROOT']) : '';
     $currentDir = str_replace('\\', '/', realpath(BASE_PATH) ?: BASE_PATH);
 
-    if ($docRoot && strpos($currentDir, $docRoot) === 0) {
+    $docRootNorm = strtolower(rtrim($docRoot, '/'));
+    $currentDirNorm = strtolower(rtrim($currentDir, '/'));
+
+    if (!empty($docRootNorm) && strpos($currentDirNorm, $docRootNorm) === 0) {
         $subDir = substr($currentDir, strlen($docRoot));
         $baseUrl = '/' . trim(str_replace('\\', '/', $subDir), '/') . '/';
         $baseUrl = str_replace('//', '/', $baseUrl);
+        if ($baseUrl === '//') $baseUrl = '/';
     } else {
         $baseUrl = '/';
     }
@@ -229,7 +238,7 @@ function getFoodImage($imagePath) {
     if (!empty($imagePath) && file_exists(BASE_PATH . '/' . ltrim($imagePath, '/'))) {
         return url($imagePath);
     }
-    return url('assets/images/food-placeholder.svg');
+    return url('assets/images/chicken-rice.jpg');
 }
 
 /**
@@ -239,7 +248,7 @@ function getHotelImage($imagePath) {
     if (!empty($imagePath) && file_exists(BASE_PATH . '/' . ltrim($imagePath, '/'))) {
         return url($imagePath);
     }
-    return url('assets/images/hotel-placeholder.svg');
+    return url('assets/images/hotel-abc.jpg');
 }
 
 /**

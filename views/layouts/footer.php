@@ -43,11 +43,11 @@ $cartCount = getCartItemCount();
         <div class="footer-grid">
             <div>
                 <div class="brand-logo" style="margin-bottom: 12px;">
-                    <svg viewBox="0 0 48 48" fill="none">
-                        <circle cx="24" cy="24" r="22" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
-                        <path d="M24 10C18.477 10 14 14.477 14 20C14 26.5 24 38 24 38C24 38 34 26.5 34 20C34 14.477 29.523 10 24 10Z" fill="#EA580C"/>
-                    </svg>
-                    SEU <span>FoodLink</span>
+                    <span class="brand-mark" aria-hidden="true" style="width: 32px; height: 32px; font-size: 16px;">🍴</span>
+                    <span class="brand-text-col">
+                        <span class="brand-name" style="font-size: 16px;">SEU <span>FoodLink</span></span>
+                        <span class="brand-sub">University Food Ordering</span>
+                    </span>
                 </div>
                 <p class="text-muted" style="font-size: 14px; max-width: 380px; margin-bottom: 16px;">
                     Connecting South Eastern University of Sri Lanka students directly with local hotels. Order breakfast, lunch, and dinner with zero registration hassles.

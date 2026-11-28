@@ -6,12 +6,12 @@ $currentPage = basename($_SERVER['PHP_SELF'] ?? '');
 ?>
 <aside class="dashboard-sidebar">
     <div class="sidebar-header">
-        <a href="<?= url('hotel/dashboard.php') ?>" class="brand-logo" style="font-size: 18px;">
-            <svg viewBox="0 0 48 48" fill="none" style="width: 28px; height: 28px;">
-                <circle cx="24" cy="24" r="22" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
-                <path d="M24 10C18.477 10 14 14.477 14 20C14 26.5 24 38 24 38C24 38 34 26.5 34 20C34 14.477 29.523 10 24 10Z" fill="#EA580C"/>
-            </svg>
-            FoodLink <span>Hotel</span>
+        <a href="<?= url('hotel/dashboard.php') ?>" class="brand-logo">
+            <span class="brand-mark" aria-hidden="true" style="width: 32px; height: 32px; font-size: 16px;">🍴</span>
+            <span class="brand-text-col">
+                <span class="brand-name" style="font-size: 15px;">SEU <span>FoodLink</span></span>
+                <span class="brand-sub" style="font-size: 8px;">Hotel Partner</span>
+            </span>
         </a>
     </div>
 

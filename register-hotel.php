@@ -23,6 +23,9 @@ include __DIR__ . '/views/layouts/header.php';
 <div class="container" style="padding-top: 32px; max-width: 580px;">
     <div class="card" style="padding: 32px;">
         <div style="text-align: center; margin-bottom: 24px;">
+            <div style="display: inline-flex; margin-bottom: 8px;">
+                <span class="brand-mark" aria-hidden="true" style="width: 44px; height: 44px; font-size: 22px;">🍴</span>
+            </div>
             <h1 style="font-size: 24px;">Register Your Hotel / Restaurant</h1>
             <p class="text-muted" style="font-size: 13px;">Join SEU FoodLink to receive and manage campus student food orders</p>
         </div>

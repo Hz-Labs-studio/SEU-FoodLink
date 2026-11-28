@@ -2,6 +2,9 @@
 /**
  * SEU FoodLink - Checkout Page
  */
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 $pageTitle = "Checkout - Finalize Your Order";
 require_once __DIR__ . '/config/database.php';
 require_once __DIR__ . '/models/MenuItem.php';

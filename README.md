@@ -31,24 +31,38 @@ Students at South Eastern University of Sri Lanka frequently order meals from ho
 | **JavaScript** | Client-side validation, live search, cart interactions & conflict modals |
 | **PHP (8.x)** | Server-side business logic, session auth, validation & MVC structure |
 | **MySQL (8.0)** | Relational database (InnoDB, Foreign Keys, Transactions) |
+| **SQLite (Fallback)**| Embedded zero-config database (`seu_foodlink.sqlite`) with auto-seeding |
 | **Docker** | Containerized development environment (MySQL 8, PHP 8.2 Apache, phpMyAdmin) |
-| **XAMPP** | Client deployment environment (Apache + MySQL + phpMyAdmin) |
+| **XAMPP** | Standard local deployment environment (Apache + MySQL + phpMyAdmin) |
 
 ---
 
 ## 🚀 Running the Project
 
-The application is engineered with **dual-environment compatibility**: it runs out-of-the-box in **Docker** during development and in standard **XAMPP** when handing over to the client or evaluator.
+The application is engineered with **dual-environment compatibility**: it runs out-of-the-box in **Docker** and in standard **XAMPP / PHP** setups.
 
-### Option A: Running with Docker (Current Setup)
+### Option 1: Running with Docker (Recommended)
 
 Make sure Docker Desktop is running, then run:
 
 ```bash
-docker-compose up -d
+docker compose up -d
 ```
 
 | Service | URL | Credentials |
+|---------|-----|-------------|
+| **SEU FoodLink (App)** | http://localhost:8080 | Students: Guest access<br>Hotels: `abc@restaurant.com` / `Test@1234` |
+| **phpMyAdmin** | http://localhost:8081 | Server: `db`, User: `root`, Pass: `root` |
+| **MySQL Database** | `127.0.0.1:3307` | Database: `seu_foodlink`, User: `seu_user`, Pass: `seu_pass` |
+
+### Option 2: Running with PHP Built-in Server (Zero-Config SQLite)
+
+Thanks to the integrated **SQLite auto-fallback**, the PHP backend can also run immediately without Docker:
+
+```bash
+php -S localhost:8000
+```
+Open `http://localhost:8000/`. `config/database.php` will automatically detect MySQL status and seamlessly connect to `database/seu_foodlink.sqlite` populated with all 3 hotels, 25 menu items, demo orders, and authentic food photography.
 | :--- | :--- | :--- |
 | **Web Application** | `http://localhost:8080` | Guest / Hotel accounts below |
 | **phpMyAdmin** | `http://localhost:8081` | Server: `db`, User: `root`, Password: `root` |
@@ -156,9 +170,20 @@ SEU-FoodLink/
 │   │   ├── search.js            # Instant live filtering on food explore page
 │   │   └── validation.js        # Form validation rules (10-digit mobile, passwords)
 │   └── images/
-│       ├── logo.svg             # Official pin & cutlery logo
-│       ├── food-placeholder.svg # Food dish placeholder
-│       └── hotel-placeholder.svg# Restaurant placeholder
+│       ├── logo.svg             # Official pin & cutlery brand logo
+│       ├── tea.jpg              # Authentic Ceylon milk tea photography
+│       ├── faluda.jpg           # Authentic rose syrup Faluda & ice cream
+│       ├── milo.jpg             # Authentic chilled Milo beverage
+│       ├── lime-juice.jpg       # Authentic fresh iced lime juice
+│       ├── chicken-rice.jpg     # Authentic Sri Lankan rice & curry dish
+│       ├── chicken-kottu.jpg    # Authentic shredded godamba chicken kottu
+│       ├── chicken-biryani.jpg  # Authentic fragrant chicken biryani
+│       ├── egg-roti.jpg         # Authentic pan-roasted egg roti
+│       ├── string-hoppers.jpg   # Authentic steamed string hoppers & curry
+│       ├── short-eats.jpg       # Authentic golden Sri Lankan short eats
+│       ├── hotel-abc.jpg        # ABC Restaurant warm dining interior
+│       ├── hotel-city.jpg       # City Food Corner outdoor patio dining
+│       └── hotel-campus.jpg     # Campus Bites restaurant dining area
 │
 ├── database/
 │   ├── seu_foodlink.sql         # Database schema (5 tables, indexes, constraints)

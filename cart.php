@@ -2,6 +2,9 @@
 /**
  * SEU FoodLink - Shopping Cart Page
  */
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 $pageTitle = "Your Shopping Cart";
 require_once __DIR__ . '/config/database.php';
 require_once __DIR__ . '/models/MenuItem.php';

@@ -10,7 +10,7 @@ require_once __DIR__ . '/includes/functions.php';
 $orderModel = new Order($pdo);
 
 $orderNumber   = trim($_POST['order_number'] ?? $_GET['order_number'] ?? '');
-$customerPhone = trim($_POST['customer_phone'] ?? $_GET['customer_phone'] ?? '');
+$customerPhone = trim($_POST['customer_phone'] ?? $_POST['phone'] ?? $_GET['customer_phone'] ?? $_GET['phone'] ?? '');
 
 $trackedOrder = null;
 $orderItems   = [];

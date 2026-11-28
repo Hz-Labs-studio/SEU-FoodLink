@@ -64,7 +64,7 @@ include __DIR__ . '/views/layouts/header.php';
 
         <!-- Actions -->
         <div style="display: flex; flex-direction: column; gap: 12px;">
-            <a href="<?= url('track-order.php') ?>" class="btn btn-primary btn-lg">
+            <a href="<?= url('track-order.php?order_number=' . urlencode($lastOrder['order_number']) . '&customer_phone=' . urlencode($lastOrder['customer_phone'])) ?>" class="btn btn-primary btn-lg">
                 Track My Order Status &rarr;
             </a>
             <a href="<?= url('index.php') ?>" class="btn btn-outline">
