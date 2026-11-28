@@ -149,10 +149,12 @@ function handlePlaceOrder($orderModel, $menuModel, $hotelModel) {
 
         // Store order info for success page
         $_SESSION['last_order'] = [
-            'order_number'    => $result['order_number'],
-            'customer_name'   => $customerData['customer_name'],
-            'total_amount'    => $totalAmount,
-            'hotel_name'      => $hotel['hotel_name'],
+            'order_number'      => $result['order_number'],
+            'customer_name'     => $customerData['customer_name'],
+            'customer_phone'    => $customerData['customer_phone'],
+            'delivery_location' => $customerData['delivery_location'],
+            'total_amount'      => $totalAmount,
+            'hotel_name'        => $hotel['hotel_name'],
         ];
 
         redirect('/order-success.php');

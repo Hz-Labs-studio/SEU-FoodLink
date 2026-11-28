@@ -89,9 +89,29 @@ include __DIR__ . '/../views/layouts/hotel-header.php';
             <!-- Food Image -->
             <div class="form-group">
                 <label class="form-label" for="food_image">Food Photo (Optional)</label>
-                <input type="file" id="food_image" name="food_image" class="form-control" accept="image/jpeg,image/png,image/webp">
-                <span class="form-hint">Accepted formats: JPG, PNG, WEBP (Max 5MB). A placeholder is used if omitted.</span>
+                <div id="image-preview-wrapper" style="display: none; margin-bottom: 10px;">
+                    <img id="image-preview" src="#" alt="Food Preview" style="width: 120px; height: 120px; object-fit: cover; border-radius: var(--radius-md); border: 2px solid var(--color-primary); box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+                </div>
+                <input type="file" id="food_image" name="food_image" class="form-control" accept="image/jpeg,image/png,image/webp" onchange="previewFoodImage(this)">
+                <span class="form-hint">Accepted formats: JPG, PNG, WEBP (Max 5MB). Authentic photo is used if omitted.</span>
             </div>
+
+            <script>
+            function previewFoodImage(input) {
+                const previewWrapper = document.getElementById('image-preview-wrapper');
+                const previewImg = document.getElementById('image-preview');
+                if (input.files && input.files[0]) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        previewImg.src = e.target.result;
+                        previewWrapper.style.display = 'block';
+                    }
+                    reader.readAsDataURL(input.files[0]);
+                } else {
+                    previewWrapper.style.display = 'none';
+                }
+            }
+            </script>
 
             <!-- Availability Checkbox -->
             <div style="margin: 20px 0; display: flex; align-items: center; gap: 10px;">

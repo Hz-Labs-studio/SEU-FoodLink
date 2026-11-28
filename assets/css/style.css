@@ -174,18 +174,30 @@ h1, h2, h3, h4, h5, h6 {
     font-weight: 600;
     border: 1px solid transparent;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
     text-align: center;
     white-space: nowrap;
+    position: relative;
+    user-select: none;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.btn:active {
+    transform: translateY(1px) scale(0.98);
+    transition-duration: 0.08s;
 }
 
 .btn-primary {
     background-color: var(--color-primary);
     color: var(--color-text-inverse);
+    box-shadow: 0 2px 6px rgba(234, 88, 12, 0.2);
 }
 .btn-primary:hover {
     background-color: var(--color-primary-dark);
-    box-shadow: 0 4px 12px rgba(234, 88, 12, 0.25);
+    box-shadow: 0 6px 18px rgba(234, 88, 12, 0.32);
 }
 
 .btn-secondary {
@@ -194,6 +206,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 .btn-secondary:hover {
     background-color: #FED7AA;
+    box-shadow: 0 4px 12px rgba(251, 146, 60, 0.2);
 }
 
 .btn-outline {
@@ -203,23 +216,29 @@ h1, h2, h3, h4, h5, h6 {
 }
 .btn-outline:hover {
     background-color: var(--color-surface-hover);
-    border-color: var(--color-text-secondary);
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
 }
 
 .btn-danger {
     background-color: var(--color-danger);
     color: var(--color-text-inverse);
+    box-shadow: 0 2px 6px rgba(220, 38, 38, 0.2);
 }
 .btn-danger:hover {
     background-color: #B91C1C;
+    box-shadow: 0 6px 18px rgba(220, 38, 38, 0.32);
 }
 
 .btn-success {
     background-color: var(--color-success);
     color: var(--color-text-inverse);
+    box-shadow: 0 2px 6px rgba(21, 128, 61, 0.2);
 }
 .btn-success:hover {
     background-color: #166534;
+    box-shadow: 0 6px 18px rgba(21, 128, 61, 0.32);
 }
 
 .btn-sm {

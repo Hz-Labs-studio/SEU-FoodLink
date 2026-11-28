@@ -100,12 +100,34 @@ include __DIR__ . '/../views/layouts/hotel-header.php';
             <div class="form-group">
                 <label class="form-label" for="food_image">Food Photo</label>
                 <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 8px;">
-                    <img src="<?= getFoodImage($item['image_path']) ?>" alt="Current image" style="width: 64px; height: 64px; border-radius: var(--radius-sm); object-fit: cover;">
-                    <span class="text-muted" style="font-size: 13px;">Current food image</span>
+                    <img id="current-food-img" src="<?= getFoodImage($item['image_path']) ?>" alt="Current image" style="width: 72px; height: 72px; border-radius: var(--radius-md); object-fit: cover; border: 2px solid var(--color-border); box-shadow: 0 2px 8px rgba(0,0,0,0.08);">
+                    <div>
+                        <span class="text-muted" style="font-size: 13px; display: block;" id="food-img-label">Current food image</span>
+                        <span style="font-size: 11px; color: var(--color-primary);" id="food-img-status">Select a new file below to replace</span>
+                    </div>
                 </div>
-                <input type="file" id="food_image" name="food_image" class="form-control" accept="image/jpeg,image/png,image/webp">
-                <span class="form-hint">Upload a new image only if you wish to replace the current one.</span>
+                <input type="file" id="food_image" name="food_image" class="form-control" accept="image/jpeg,image/png,image/webp" onchange="previewEditFoodImage(this)">
+                <span class="form-hint">Upload a new image only if you wish to replace the current one (Max 5MB).</span>
             </div>
+
+            <script>
+            function previewEditFoodImage(input) {
+                const img = document.getElementById('current-food-img');
+                const label = document.getElementById('food-img-label');
+                const status = document.getElementById('food-img-status');
+                if (input.files && input.files[0]) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        img.src = e.target.result;
+                        img.style.borderColor = 'var(--color-primary)';
+                        label.textContent = 'New Image Selected:';
+                        status.textContent = input.files[0].name;
+                        status.style.color = 'var(--color-success)';
+                    }
+                    reader.readAsDataURL(input.files[0]);
+                }
+            }
+            </script>
 
             <!-- Availability Checkbox -->
             <div style="margin: 20px 0; display: flex; align-items: center; gap: 10px;">

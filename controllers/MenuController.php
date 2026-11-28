@@ -203,10 +203,20 @@ function handleToggleAvailability($menuModel, $hotelId) {
  * Handle food image upload
  */
 function handleImageUpload($file, $hotelId) {
-    $allowedTypes = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
+    if (!isset($file['error']) || $file['error'] !== UPLOAD_ERR_OK) {
+        return null;
+    }
+
+    $allowedExts  = ['jpg', 'jpeg', 'png', 'webp', 'gif'];
+    $allowedTypes = ['image/jpeg', 'image/pjpeg', 'image/png', 'image/webp', 'image/gif'];
     $maxSize      = 5 * 1024 * 1024; // 5MB
 
-    if (!in_array($file['type'], $allowedTypes)) {
+    $ext = strtolower(pathinfo($file['name'], PATHINFO_EXTENSION));
+    if (!in_array($ext, $allowedExts)) {
+        return null;
+    }
+
+    if (!empty($file['type']) && !in_array(strtolower($file['type']), $allowedTypes)) {
         return null;
     }
 
@@ -214,12 +224,11 @@ function handleImageUpload($file, $hotelId) {
         return null;
     }
 
-    $ext       = pathinfo($file['name'], PATHINFO_EXTENSION);
     $filename  = 'food_' . $hotelId . '_' . time() . '_' . bin2hex(random_bytes(4)) . '.' . $ext;
     $uploadDir = BASE_PATH . '/assets/images/uploads/';
 
     if (!is_dir($uploadDir)) {
-        mkdir($uploadDir, 0755, true);
+        mkdir($uploadDir, 0777, true);
     }
 
     $destination = $uploadDir . $filename;

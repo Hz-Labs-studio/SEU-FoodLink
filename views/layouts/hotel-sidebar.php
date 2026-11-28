@@ -39,9 +39,9 @@ $currentPage = basename($_SERVER['PHP_SELF'] ?? '');
 
         <a href="<?= url('hotel/deliveries.php') ?>" class="sidebar-link <?= $currentPage === 'deliveries.php' ? 'active' : '' ?>">
             <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h2m-7 0a2 2 0 100-4 2 2 0 000 4zm10 0a2 2 0 100-4 2 2 0 000 4z" />
             </svg>
-            <span>Delivery Status</span>
+            <span>Delivery Management</span>
         </a>
 
         <a href="<?= url('hotel/settings.php') ?>" class="sidebar-link <?= $currentPage === 'settings.php' ? 'active' : '' ?>">

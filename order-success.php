@@ -42,15 +42,27 @@ include __DIR__ . '/views/layouts/header.php';
         <div class="card" style="padding: 20px; text-align: left; margin-bottom: 24px; background-color: var(--color-surface-muted);">
             <div class="summary-row">
                 <span class="text-muted">Customer Name:</span>
-                <strong><?= h($lastOrder['customer_name']) ?></strong>
+                <strong><?= h($lastOrder['customer_name'] ?? '') ?></strong>
             </div>
+            <?php if (!empty($lastOrder['customer_phone'])): ?>
+            <div class="summary-row">
+                <span class="text-muted">Contact Mobile:</span>
+                <strong><?= h($lastOrder['customer_phone']) ?></strong>
+            </div>
+            <?php endif; ?>
+            <?php if (!empty($lastOrder['delivery_location'])): ?>
+            <div class="summary-row">
+                <span class="text-muted">Delivery Location:</span>
+                <strong><?= h($lastOrder['delivery_location']) ?></strong>
+            </div>
+            <?php endif; ?>
             <div class="summary-row">
                 <span class="text-muted">Restaurant / Hotel:</span>
-                <strong><?= h($lastOrder['hotel_name']) ?></strong>
+                <strong><?= h($lastOrder['hotel_name'] ?? '') ?></strong>
             </div>
             <div class="summary-row">
                 <span class="text-muted">Total Payable:</span>
-                <strong style="color: var(--color-primary); font-size: 16px;"><?= formatPrice($lastOrder['total_amount']) ?></strong>
+                <strong style="color: var(--color-primary); font-size: 16px;"><?= formatPrice($lastOrder['total_amount'] ?? 0) ?></strong>
             </div>
             <div class="summary-row">
                 <span class="text-muted">Payment Method:</span>
@@ -64,7 +76,7 @@ include __DIR__ . '/views/layouts/header.php';
 
         <!-- Actions -->
         <div style="display: flex; flex-direction: column; gap: 12px;">
-            <a href="<?= url('track-order.php?order_number=' . urlencode($lastOrder['order_number']) . '&customer_phone=' . urlencode($lastOrder['customer_phone'])) ?>" class="btn btn-primary btn-lg">
+            <a href="<?= url('track-order.php?order_number=' . urlencode((string)($lastOrder['order_number'] ?? '')) . '&customer_phone=' . urlencode((string)($lastOrder['customer_phone'] ?? ''))) ?>" class="btn btn-primary btn-lg">
                 Track My Order Status &rarr;
             </a>
             <a href="<?= url('index.php') ?>" class="btn btn-outline">

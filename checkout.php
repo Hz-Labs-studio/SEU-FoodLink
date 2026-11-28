@@ -97,12 +97,102 @@ include __DIR__ . '/views/layouts/header.php';
                     <span class="form-hint">Hotel will contact you upon delivery arrival</span>
                 </div>
 
-                <!-- Delivery Location -->
+                <!-- Campus Delivery Area / Building Selection -->
                 <div class="form-group">
-                    <label class="form-label" for="delivery_location">Delivery Location on Campus <span class="required">*</span></label>
-                    <input type="text" id="delivery_location" name="delivery_location" class="form-control" placeholder="e.g. Hostel Block B Room 104, or Faculty of Technology" required>
-                    <span class="form-hint">Be specific to avoid delivery delays</span>
+                    <label class="form-label" for="campus_location_preset">Delivery Location on Campus <span class="required">*</span></label>
+                    <select id="campus_location_preset" class="form-control" required onchange="updateDeliveryLocation()">
+                        <option value="">-- Select Your Hostel or University Building --</option>
+                        
+                        <optgroup label="🏢 Boys Hostels">
+                            <option value="Boys Hostel - Villa 1">Boys Hostel - Villa 1</option>
+                            <option value="Boys Hostel - Villa 2">Boys Hostel - Villa 2</option>
+                            <option value="Boys Hostel - Villa 3">Boys Hostel - Villa 3</option>
+                            <option value="Boys Hostel - Villa 4">Boys Hostel - Villa 4</option>
+                            <option value="Boys Hostel - Villa 5">Boys Hostel - Villa 5</option>
+                            <option value="New Boys Hostel (Main Campus)">New Boys Hostel (Main Campus)</option>
+                        </optgroup>
+                        
+                        <optgroup label="🏡 Girls Hostels">
+                            <option value="Girls Hostel - Villa 1">Girls Hostel - Villa 1</option>
+                            <option value="Girls Hostel - Villa 2">Girls Hostel - Villa 2</option>
+                            <option value="Girls Hostel - Villa 3">Girls Hostel - Villa 3</option>
+                            <option value="Girls Hostel - Villa 4">Girls Hostel - Villa 4</option>
+                            <option value="Girls Hostel - Villa 5">Girls Hostel - Villa 5</option>
+                            <option value="New Girls Hostel (Main Campus)">New Girls Hostel (Main Campus)</option>
+                        </optgroup>
+
+                        <optgroup label="🎓 Faculties & Academic Departments">
+                            <option value="Faculty of Applied Sciences (FAS) - Computer Science & Math">Faculty of Applied Sciences (FAS) - Computer Science & Math</option>
+                            <option value="Faculty of Applied Sciences (FAS) - Physical & Chemical Sciences">Faculty of Applied Sciences (FAS) - Physical & Chemical Sciences</option>
+                            <option value="Faculty of Applied Sciences (FAS) - Biological Sciences">Faculty of Applied Sciences (FAS) - Biological Sciences</option>
+                            <option value="Faculty of Engineering (FE) - Civil & Mechanical">Faculty of Engineering (FE) - Civil & Mechanical</option>
+                            <option value="Faculty of Engineering (FE) - Electrical & Computer Eng">Faculty of Engineering (FE) - Electrical & Computer Eng</option>
+                            <option value="Faculty of Technology (FT) - ICT & Technology Building">Faculty of Technology (FT) - ICT & Technology Building</option>
+                            <option value="Faculty of Technology (FT) - Biosystems Technology (BST)">Faculty of Technology (FT) - Biosystems Technology (BST)</option>
+                            <option value="Faculty of Management & Commerce (FMC) - Main Complex">Faculty of Management & Commerce (FMC) - Main Complex</option>
+                            <option value="Faculty of Arts & Culture (FAC) - Main Complex">Faculty of Arts & Culture (FAC) - Main Complex</option>
+                            <option value="Faculty of Islamic Studies & Arabic Language (FIA)">Faculty of Islamic Studies & Arabic Language (FIA)</option>
+                        </optgroup>
+
+                        <optgroup label="📍 Campus Landmarks & Common Areas">
+                            <option value="SEUSL Main Gate Entrance">SEUSL Main Gate Entrance</option>
+                            <option value="University Library & IT Center">University Library & IT Center</option>
+                            <option value="Student Welfare / Canteen Area">Student Welfare / Canteen Area</option>
+                            <option value="Administration Building (Senate)">Administration Building (Senate)</option>
+                            <option value="University Staff / Guest Quarters">University Staff / Guest Quarters</option>
+                        </optgroup>
+
+                        <optgroup label="✏️ Other">
+                            <option value="custom">Other / Custom Location</option>
+                        </optgroup>
+                    </select>
+                    <span class="form-hint">Choose your hostel villa, department, or university building</span>
                 </div>
+
+                <!-- Room / Floor / Specific Landmark Details -->
+                <div class="form-group" id="room_details_group">
+                    <label class="form-label" for="room_details">Room Number / Floor / Specific Spot <span class="required">*</span></label>
+                    <input type="text" id="room_details" class="form-control" placeholder="e.g. Room 204, 2nd Floor, or Near Front Porch" required oninput="updateDeliveryLocation()">
+                    <span class="form-hint">Helps the hotel delivery person find your exact room or spot</span>
+                </div>
+
+                <!-- Custom location input (if 'custom' selected) -->
+                <div class="form-group" id="custom_location_group" style="display: none;">
+                    <label class="form-label" for="custom_location">Specify Location <span class="required">*</span></label>
+                    <input type="text" id="custom_location" class="form-control" placeholder="e.g. Private boarding near Oluvil Main Road" oninput="updateDeliveryLocation()">
+                </div>
+
+                <!-- Hidden consolidated delivery location submitted to backend -->
+                <input type="hidden" id="delivery_location" name="delivery_location" value="">
+
+                <script>
+                function updateDeliveryLocation() {
+                    const preset = document.getElementById('campus_location_preset').value;
+                    const room = document.getElementById('room_details').value.trim();
+                    const customInput = document.getElementById('custom_location');
+                    const customVal = customInput.value.trim();
+                    const hiddenLoc = document.getElementById('delivery_location');
+                    const customGroup = document.getElementById('custom_location_group');
+
+                    if (preset === 'custom') {
+                        customGroup.style.display = 'block';
+                        customInput.required = true;
+                        hiddenLoc.value = customVal ? (room ? customVal + ' (' + room + ')' : customVal) : '';
+                    } else {
+                        customGroup.style.display = 'none';
+                        customInput.required = false;
+                        hiddenLoc.value = preset ? (room ? preset + ' (' + room + ')' : preset) : '';
+                    }
+                }
+                document.addEventListener('DOMContentLoaded', function() {
+                    const form = document.getElementById('checkout-form');
+                    if (form) {
+                        form.addEventListener('submit', function() {
+                            updateDeliveryLocation();
+                        });
+                    }
+                });
+                </script>
 
                 <!-- Payment Method Notice -->
                 <div style="background-color: var(--color-surface-muted); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: 16px; margin: 20px 0;">
