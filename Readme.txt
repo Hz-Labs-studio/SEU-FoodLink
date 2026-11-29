@@ -12,10 +12,9 @@ SUBMISSION TO: Mr. G.A. Sumanesekara, TO (DMIT Lab)
 
 STUDENT INFORMATION:
 --------------------------------------------------------------------------------
-Student Name: [Your Full Name Here]
-Registration No: [Your Registration Number Here, e.g., SEU/IS/XXXX/XXX]
-Index No: [Your Index Number Here]
-Submission Date: 21.11.2026
+Student Name: AJZ.Zimmath Ziya
+Registration No: SEU/IS/22/MIT/107
+Submission Date: 30.11.2026
 
 ================================================================================
 1. PROJECT OVERVIEW
