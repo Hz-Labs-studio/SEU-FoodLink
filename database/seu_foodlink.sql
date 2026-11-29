@@ -4,6 +4,8 @@
 -- South Eastern University Food Ordering System
 -- ============================================
 
+SET NAMES utf8mb4;
+
 CREATE DATABASE IF NOT EXISTS seu_foodlink
 CHARACTER SET utf8mb4
 COLLATE utf8mb4_unicode_ci;
@@ -25,7 +27,7 @@ CREATE TABLE IF NOT EXISTS hotels (
     is_accepting_orders TINYINT(1) DEFAULT 1,
     image_path VARCHAR(255) DEFAULT NULL,
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP
-) ENGINE=InnoDB;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ============================================
 -- Table 2: Categories
@@ -35,7 +37,7 @@ CREATE TABLE IF NOT EXISTS categories (
     category_id INT AUTO_INCREMENT PRIMARY KEY,
     category_name VARCHAR(100) NOT NULL UNIQUE,
     icon VARCHAR(50) DEFAULT NULL
-) ENGINE=InnoDB;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ============================================
 -- Table 3: Menu Items
@@ -63,7 +65,7 @@ CREATE TABLE IF NOT EXISTS menu_items (
     INDEX idx_category_id (category_id),
     INDEX idx_is_available (is_available),
     INDEX idx_meal_period (meal_period)
-) ENGINE=InnoDB;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ============================================
 -- Table 4: Orders
@@ -96,7 +98,7 @@ CREATE TABLE IF NOT EXISTS orders (
     INDEX idx_hotel_id (hotel_id),
     INDEX idx_order_status (order_status),
     INDEX idx_customer_phone (customer_phone)
-) ENGINE=InnoDB;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ============================================
 -- Table 5: Order Items
@@ -115,7 +117,7 @@ CREATE TABLE IF NOT EXISTS order_items (
     FOREIGN KEY (item_id) REFERENCES menu_items(item_id) ON DELETE SET NULL,
 
     INDEX idx_order_id (order_id)
-) ENGINE=InnoDB;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ============================================
 -- Insert default categories

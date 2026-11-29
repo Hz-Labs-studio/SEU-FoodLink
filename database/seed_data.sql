@@ -4,6 +4,7 @@
 -- With Authentic Sri Lankan Food & Hotel Photography
 -- ============================================
 
+SET NAMES utf8mb4;
 USE seu_foodlink;
 
 -- ============================================

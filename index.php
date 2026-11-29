@@ -54,7 +54,7 @@ include __DIR__ . '/views/layouts/header.php';
             </a>
             <?php foreach ($categories as $cat): ?>
                 <a href="<?= url('menu.php?category_id=' . $cat['category_id']) ?>" class="category-chip">
-                    <span class="category-icon"><?= h($cat['icon'] ?: '🍲') ?></span>
+                    <span class="category-icon"><?= getCategoryIcon($cat['category_name'], $cat['icon'] ?? '') ?></span>
                     <span><?= h($cat['category_name']) ?></span>
                 </a>
             <?php endforeach; ?>

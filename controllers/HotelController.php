@@ -41,6 +41,7 @@ function handleUpdateProfile($hotelModel, $hotelId) {
         'owner_name' => trim($_POST['owner_name'] ?? ''),
         'phone'      => trim($_POST['phone'] ?? ''),
         'address'    => trim($_POST['address'] ?? ''),
+        'image_path' => null,
     ];
 
     $errors = [];
@@ -56,15 +57,64 @@ function handleUpdateProfile($hotelModel, $hotelId) {
         return;
     }
 
+    // Handle restaurant profile photo upload
+    if (isset($_FILES['hotel_image']) && $_FILES['hotel_image']['error'] === UPLOAD_ERR_OK) {
+        $uploaded = handleHotelImageUpload($_FILES['hotel_image'], $hotelId);
+        if ($uploaded) {
+            $data['image_path'] = $uploaded;
+        }
+    }
+
     try {
         $hotelModel->updateProfile($hotelId, $data);
         $_SESSION['hotel_name'] = $data['hotel_name'];
-        setFlashMessage('success', 'Profile updated successfully.');
+        setFlashMessage('success', 'Profile and restaurant photo updated successfully.');
     } catch (Exception $e) {
         error_log("Profile update error: " . $e->getMessage());
         setFlashMessage('error', 'Failed to update profile.');
     }
     redirect('/hotel/settings.php');
+}
+
+/**
+ * Handle hotel profile image upload
+ */
+function handleHotelImageUpload($file, $hotelId) {
+    if (!isset($file['error']) || $file['error'] !== UPLOAD_ERR_OK) {
+        return null;
+    }
+
+    $allowedExts  = ['jpg', 'jpeg', 'png', 'webp'];
+    $allowedTypes = ['image/jpeg', 'image/pjpeg', 'image/png', 'image/webp'];
+    $maxSize      = 5 * 1024 * 1024; // 5MB
+
+    $ext = strtolower(pathinfo($file['name'], PATHINFO_EXTENSION));
+    if (!in_array($ext, $allowedExts)) {
+        return null;
+    }
+
+    if (!empty($file['type']) && !in_array(strtolower($file['type']), $allowedTypes)) {
+        return null;
+    }
+
+    if ($file['size'] > $maxSize) {
+        return null;
+    }
+
+    $filename  = 'hotel_' . $hotelId . '_' . time() . '_' . bin2hex(random_bytes(4)) . '.' . $ext;
+    $uploadDir = BASE_PATH . '/assets/images/uploads/';
+
+    if (!is_dir($uploadDir)) {
+        mkdir($uploadDir, 0777, true);
+    }
+
+    $destination = $uploadDir . $filename;
+
+    if (move_uploaded_file($file['tmp_name'], $destination)) {
+        return 'assets/images/uploads/' . $filename;
+    }
+
+    return null;
 }
 
 function handleToggleOrders($hotelModel, $hotelId) {

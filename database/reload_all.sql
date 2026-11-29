@@ -1,4 +1,5 @@
 -- Reload All Data
+SET NAMES utf8mb4;
 USE seu_foodlink;
 
 SET FOREIGN_KEY_CHECKS=0;

@@ -73,9 +73,25 @@ include __DIR__ . '/../views/layouts/hotel-header.php';
             </div>
         <?php endif; ?>
 
-        <form action="<?= url('controllers/HotelController.php') ?>" method="POST" data-validate>
+        <form action="<?= url('controllers/HotelController.php') ?>" method="POST" enctype="multipart/form-data" data-validate>
             <?= csrfField() ?>
             <input type="hidden" name="action" value="update-profile">
+
+            <!-- Restaurant Photo Upload -->
+            <div class="form-group" style="padding: 16px; background-color: var(--color-surface-muted); border-radius: var(--radius-md); border: 1px solid var(--color-border); margin-bottom: 20px;">
+                <label class="form-label" style="font-weight: 600; margin-bottom: 8px; display: block;">Restaurant / Hotel Cover Photo</label>
+                <div style="display: flex; align-items: center; gap: 20px; flex-wrap: wrap;">
+                    <div style="width: 150px; height: 100px; border-radius: var(--radius-md); overflow: hidden; border: 2px solid var(--color-border); background-color: #fff; flex-shrink: 0; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <img id="hotelPhotoPreview" src="<?= getHotelImage($hotel['image_path'] ?? '') ?>" alt="<?= h($hotel['hotel_name']) ?>" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div style="flex: 1; min-width: 220px;">
+                        <input type="file" id="hotel_image" name="hotel_image" class="form-control" accept="image/jpeg,image/png,image/webp" onchange="previewHotelPhoto(this)" style="font-size: 13px; padding: 8px;">
+                        <span class="form-hint" style="margin-top: 6px; display: block; font-size: 12px; color: var(--color-text-muted);">
+                            Upload your restaurant picture or logo (JPG, PNG, WebP up to 5MB). This image is shown to students on the homepage and restaurant list.
+                        </span>
+                    </div>
+                </div>
+            </div>
 
             <div class="form-group">
                 <label class="form-label" for="hotel_name">Restaurant / Hotel Name <span class="required">*</span></label>
@@ -112,5 +128,26 @@ include __DIR__ . '/../views/layouts/hotel-header.php';
         </form>
     </div>
 </div>
+
+<script>
+function previewHotelPhoto(input) {
+    if (input.files && input.files[0]) {
+        const file = input.files[0];
+        if (file.size > 5 * 1024 * 1024) {
+            alert('File size exceeds 5MB limit. Please choose a smaller image.');
+            input.value = '';
+            return;
+        }
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            const preview = document.getElementById('hotelPhotoPreview');
+            if (preview) {
+                preview.src = e.target.result;
+            }
+        };
+        reader.readAsDataURL(file);
+    }
+}
+</script>
 
 <?php include __DIR__ . '/../views/layouts/hotel-footer.php'; ?>

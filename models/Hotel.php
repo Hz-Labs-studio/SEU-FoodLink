@@ -83,7 +83,7 @@ class Hotel {
     public function updateProfile($hotelId, $data) {
         $stmt = $this->pdo->prepare(
             "UPDATE hotels SET hotel_name = :hotel_name, owner_name = :owner_name,
-             phone = :phone, address = :address
+             phone = :phone, address = :address, image_path = COALESCE(:image_path, image_path)
              WHERE hotel_id = :hotel_id"
         );
         return $stmt->execute([
@@ -91,6 +91,7 @@ class Hotel {
             'owner_name' => $data['owner_name'],
             'phone'      => $data['phone'],
             'address'    => $data['address'],
+            'image_path' => $data['image_path'] ?? null,
             'hotel_id'   => $hotelId,
         ]);
     }

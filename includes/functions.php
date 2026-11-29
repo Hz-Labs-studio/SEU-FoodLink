@@ -221,6 +221,25 @@ function getMealPeriodLabel($period) {
 }
 
 /**
+ * Get category icon emoji with guaranteed fallback (prevents '????' character set corruption)
+ */
+function getCategoryIcon($categoryName, $rawIcon = '') {
+    $rawIcon = trim((string)$rawIcon);
+    if (!empty($rawIcon) && strpos($rawIcon, '?') === false) {
+        return $rawIcon;
+    }
+
+    $name = strtolower(trim((string)$categoryName));
+    if (strpos($name, 'rice') !== false) return '🍚';
+    if (strpos($name, 'kottu') !== false) return '🥘';
+    if (strpos($name, 'biryani') !== false) return '🍛';
+    if (strpos($name, 'short') !== false || strpos($name, 'eats') !== false) return '🥟';
+    if (strpos($name, 'beverage') !== false || strpos($name, 'drink') !== false || strpos($name, 'tea') !== false) return '🥤';
+    if (strpos($name, 'breakfast') !== false || strpos($name, 'hopper') !== false || strpos($name, 'roti') !== false) return '🍳';
+    return '🍲';
+}
+
+/**
  * Truncate text
  */
 function truncateText($text, $length = 100) {
